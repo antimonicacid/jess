@@ -48,7 +48,7 @@ window.addEventListener("message", async (e) => {
             
             collectionName.value = message.collection ?? "";
 
-            formData.set("type", reqToLoad.request?.method?.toLowerCase() ?? "get");
+            (document.getElementById(reqToLoad.request?.method?.toLowerCase() ?? "get") as HTMLInputElement).checked = true;
 
             break;
         }

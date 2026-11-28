@@ -76,7 +76,7 @@
         reqName.value = reqToLoad.name ?? "";
         newToken.value = reqToLoad.token ?? "";
         collectionName.value = message.collection ?? "";
-        formData.set("type", reqToLoad.request?.method?.toLowerCase() ?? "get");
+        document.getElementById(reqToLoad.request?.method?.toLowerCase() ?? "get").checked = true;
         break;
       }
       case "updateResponseDiv": {
