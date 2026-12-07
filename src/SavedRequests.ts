@@ -12,8 +12,6 @@ export class SavedRequests implements vscode.WebviewViewProvider {
         this.eContext = eContext;
         this._extensionUri = eContext.extensionUri;
 
-        console.log(eContext.globalState.get("jessSavedCollections"));
-
     }
 
     public resolveWebviewView = async (
@@ -58,7 +56,6 @@ export class SavedRequests implements vscode.WebviewViewProvider {
                 .replace(/{{numOnce}}/g, numOnce)
                 .replace(/{{styleUri}}/g, styleUri.toString());
 
-            console.log(html.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/s)?.[0]);
             webviewView.webview.html = html;
         };
 
@@ -77,8 +74,6 @@ export class SavedRequests implements vscode.WebviewViewProvider {
                 }
 
                 case "loadRequest": {
-                    console.log("hey guys its me savedrequests.ts");
-                    console.log(message.collection);
                     NewRequest.showWithRequest(this._extensionUri, this.eContext, message.request, message.collection);
                     break;
                 }
@@ -99,9 +94,7 @@ export class SavedRequests implements vscode.WebviewViewProvider {
 
 
                 case "deleteRequest": {
-                    console.log(collections, message.collection);
                     const index = SavedCollections.indexOf(collections, message.collection);
-                    console.log(index);
                     collections[index].deleteRequest(message.request);
                     await this.eContext.globalState.update("jessSavedCollections", collections);
 
